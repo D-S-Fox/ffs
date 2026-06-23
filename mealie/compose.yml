@@ -1,11 +1,12 @@
 services:
   mealie:
-    image: ghcr.io/mealie-recipes/mealie:v3.9.2
+    image: docker.io/hkotel/mealie@sha256:7fbdc559dc799473640c500e4555d619b8e4f7218cfc73410327ced14d886ec5
     container_name: mealie
     ports:
-     - "9925:9000"
+      - "9925:9000"
     volumes:
-      - /home/dfox/pCloudDrive/mealie/data:/app/data/:Z
+      - ${CONTAINER_BASE_DIR}/mealie/date:/app/data:Z
+        #- /home/dfox/pCloudDrive/mealie/data:/app/data/:Z
     environment:
       ALLOW_SIGNUP: "false"
       PUID: 1000
