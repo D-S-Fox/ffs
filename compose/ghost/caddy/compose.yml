@@ -1,9 +1,10 @@
 # graceful reload: podman compose exec -w /etc/caddy caddy caddy reload
+---
 name: Caddy
 services:
     caddy:
         image: caddy:alpine
-        container_name: caddt
+        container_name: caddy
         profiles: ["ghost"]
         restart: unless-stopped
         cap_add:

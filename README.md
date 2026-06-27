@@ -1,4 +1,6 @@
-# FFS (Fox Family Services)
+# FFS
+#### Fox Family Services (when it works)
+#### For Fucks Sake      (when it doesn't)
 ---
 Repository for my homelab podman compose files
 
@@ -19,6 +21,8 @@ Repository for my homelab podman compose files
 - [ ] Variablize it
 - [ ] Fix user setup/rootless
 - [ ] Setup CI/CD linting/static analysis
-- [ ] Reseach & test [Traefik](https://doc.traefik.io/traefik/getting-started/)
-- [ ] Configure autodeployment
+- [ ] Configure autodeployment onto home runners
+  - [ ] gitlab deploy token
 - [ ] Grafana monitoring
+  - [ ] Need NVMe first
+- [ ] Research quadlets/better practices

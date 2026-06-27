@@ -1,3 +1,4 @@
+---
 services:
     plex:
         image: lscr.io/linuxserver/plex:latest
@@ -29,7 +30,7 @@ services:
             - VPN_ENABLED=yes
             - VPN_TYPE=wireguard
             - LAN_NETWORK=192.168.1.0/24
-            - ENABLE_SSL=no # Change this to yes if you want to use SSL
+            - ENABLE_SSL=no
         ports:
             - "8080:8080"
         restart: unless-stopped
@@ -38,9 +39,9 @@ services:
         image: lscr.io/linuxserver/sonarr:latest
         container_name: sonarr
         environment:
-            - PUID=1002 # Change this to your user ID
-            - PGID=1002 # Change this to your group ID
-            - TZ=America/Chicago # Change this to your timezone
+            - PUID=1002
+            - PGID=1002
+            - TZ=America/Chicago
         volumes:
             - /home/plex/container-data/sonarr:/config
             - /plexmedia:/data
@@ -52,9 +53,9 @@ services:
         image: lscr.io/linuxserver/sonarr:latest
         container_name: sonarr-anime
         environment:
-            - PUID=1002 # Change this to your user ID
-            - PGID=1002 # Change this to your group ID
-            - TZ=America/Chicago # Change this to your timezone
+            - PUID=1002
+            - PGID=1002
+            - TZ=America/Chicago
         volumes:
             - /home/plex/container-data/sonarr-anime:/config
             - /plexmedia:/data
@@ -66,9 +67,9 @@ services:
         image: lscr.io/linuxserver/radarr:latest
         container_name: radarr
         environment:
-            - PUID=1002 # Change this to your user ID
-            - PGID=1002 # Change this to your group ID
-            - TZ=America/Chicago # Change this to your timezone
+            - PUID=1002 
+            - PGID=1002 
+            - TZ=America/Chicago
         volumes:
             - /home/plex/container-data/radarr:/config
             - /plexmedia:/data
@@ -80,9 +81,9 @@ services:
         image: lscr.io/linuxserver/jackett:latest
         container_name: jackett
         environment:
-            - PUID=1002 # Change this to your user ID
-            - PGID=1002 # Change this to your group ID
-            - TZ=America/Chicago # Change this to your timezone
+            - PUID=1002 
+            - PGID=1002
+            - TZ=America/Chicago 
             - AUTO_UPDATE=true
         volumes:
             - /home/plex/container-data/jackett:/config
@@ -107,9 +108,9 @@ services:
         image: ghcr.io/seerr-team/seerr:latest
         container_name: seerr
         environment:
-            - PUID=1002 # Change this to your user ID
-            - PGID=1002 # Change this to your group ID
-            - TZ=America/Chicago # Change this to your timezone
+            - PUID=1002 
+            - PGID=1002 
+            - TZ=America/Chicago 
         volumes:
             - /home/plex/container-data/seerr:/app/config
         ports:

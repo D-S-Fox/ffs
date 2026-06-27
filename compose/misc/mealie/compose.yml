@@ -1,0 +1,18 @@
+---
+name: Mealie
+services:
+    mealie:
+        image: docker.io/hkotel/mealie:latest
+        container_name: mealie
+        restart: unless-stopped
+        profiles: ["kenobi"]
+        ports:
+            - "9925:9000"
+        volumes:
+            - ${CONTAINER_BASE_DIR}/mealie/data:/app/data:Z
+        environment:
+            ALLOW_SIGNUP: "false"
+            PUID: 1000
+            PGID: 1000
+            TZ: America/Chicago
+            BASE_URL: https://mealie.home

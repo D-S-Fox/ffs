@@ -1,9 +1,10 @@
+---
 name: Adguard-Home
 services:
     adguard-home:
         image: adguard/adguardhome
         container_name: adguardhome
-        profiles: ['ghost']
+        profiles: ["ghost"]
         restart: unless-stopped
         volumes:
             - ${CONTAINER_BASE_DIR}/adguard/data:/opt/adguardhome/work
