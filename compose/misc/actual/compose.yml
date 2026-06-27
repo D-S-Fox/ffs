@@ -4,9 +4,10 @@ services:
     actual-server:
         image: actualbudget/actual-server:latest
         container_name: actual
+        profiles: ["kenobi"]
         pull_policy: always
         ports:
             - 5006:5006
         volumes:
-          - /home/containers/actual:/data:Z
+            - /home/containers/actual:/data:Z
         restart: unless-stopped

@@ -9,7 +9,6 @@ services:
             - PGID=1002
             - TZ=America/Chicago
             - VERSION=podman
-            - PLEX_CLAIM=
         volumes:
             - /home/plex/container-data/plex:/config
             - /plexmedia/tv:/tv
@@ -67,8 +66,8 @@ services:
         image: lscr.io/linuxserver/radarr:latest
         container_name: radarr
         environment:
-            - PUID=1002 
-            - PGID=1002 
+            - PUID=1002
+            - PGID=1002
             - TZ=America/Chicago
         volumes:
             - /home/plex/container-data/radarr:/config
@@ -81,9 +80,9 @@ services:
         image: lscr.io/linuxserver/jackett:latest
         container_name: jackett
         environment:
-            - PUID=1002 
+            - PUID=1002
             - PGID=1002
-            - TZ=America/Chicago 
+            - TZ=America/Chicago
             - AUTO_UPDATE=true
         volumes:
             - /home/plex/container-data/jackett:/config
@@ -108,9 +107,9 @@ services:
         image: ghcr.io/seerr-team/seerr:latest
         container_name: seerr
         environment:
-            - PUID=1002 
-            - PGID=1002 
-            - TZ=America/Chicago 
+            - PUID=1002
+            - PGID=1002
+            - TZ=America/Chicago
         volumes:
             - /home/plex/container-data/seerr:/app/config
         ports:
@@ -118,15 +117,15 @@ services:
         restart: unless-stopped
 
     cleanuparr:
-       image: ghcr.io/cleanuparr/cleanuparr:latest
-       container_name: cleanuparr
-       restart: unless-stopped
-       ports:
+        image: ghcr.io/cleanuparr/cleanuparr:latest
+        container_name: cleanuparr
+        restart: unless-stopped
+        ports:
             - "11011:11011"
-       volumes:
+        volumes:
             - /home/plex/cleanuparr:/config
             - /plexmedia/downloads:/downloads
-       environment:
+        environment:
             - PORT=11011
             - PUID=1002
             - PGID=1002
