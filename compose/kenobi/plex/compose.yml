@@ -90,7 +90,7 @@ services:
         ports:
             - "9117:9117"
         restart: unless-stopped
-    
+
     flaresolverr:
         image: ghcr.io/flaresolverr/flaresolverr:latest
         container_name: flaresolverr
