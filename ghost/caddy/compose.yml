@@ -1,0 +1,19 @@
+# graceful reload: podman compose exec -w /etc/caddy caddy caddy reload
+name: Caddy
+services:
+    caddy:
+        image: caddy:alpine
+        container_name: caddt
+        profiles: ["ghost"]
+        restart: unless-stopped
+        cap_add:
+            - NET_ADMIN
+        ports:
+            - 80:80
+            - 443:443
+            - 443:443/udp
+        volumes:
+            - $PWD/conf:/etc/caddy
+            - $PWD/site:/srv
+            - ${CONTAINER_BASE_DIR}/caddy/data:/data
+            - ${CONTAINER_BASE_DIR}/caddy/config:/config
