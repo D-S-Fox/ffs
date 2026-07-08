@@ -2,3 +2,8 @@ adguard.fox.lan {
     tls internal
     reverse_proxy 192.168.1.10:8080
 }
+
+actual.fox.lan {
+    tls internal
+    reverse_proxy 192.168.1.20:5006
+}
