@@ -1,0 +1,49 @@
+[project]
+name = "billwatch"
+version = "1.0.0"
+description = "Script to query google calendar for bills event and email report for upcoming weeks bills"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "google-api-python-client>=2.197.0",
+    "google-auth-httplib2>=0.4.0",
+    "google-auth-oauthlib>=1.4.0",
+]
+
+[project.scripts]
+billwatch = "billwatch.gcal_report:main"
+
+[dependency-groups]
+lint = [
+    "ruff",
+]
+test = [
+    "pytest>=8.0",
+    "pytest-cov",
+]
+
+dev = [
+    { include-group = "lint" },
+    { include-group = "test" },
+]
+
+[tool.ruff]
+line-length = 99
+target-version = "py314"
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle
+    "F",   # pyflakes
+    "I",   # isort
+    "UP",  # pyupgrade
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+
+[tool.uv]
+package = true
+exclude-newer = "7 days"

@@ -1,0 +1,1 @@
+replace due date in report from %Y-%M-%D to `abrev day of week, abrev month day` == Tues, Aug 18
