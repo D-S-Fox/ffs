@@ -5,7 +5,6 @@ services:
     caddy:
         image: caddy:alpine
         container_name: caddy
-        profiles: ["ghost"]
         restart: unless-stopped
         cap_add:
             - NET_ADMIN

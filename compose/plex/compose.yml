@@ -76,6 +76,19 @@ services:
             - "7878:7878"
         restart: unless-stopped
 
+    prowlarr:
+        image: lscr.io/linuxserver/prowlarr:latest
+        container_name: prowlarr
+        environment:
+            - PUID=1002
+            - PGID=1002
+            - TZ=Etc/UTC
+        volumes:
+            - /home/plex/container-data/prowlarr/data:/config
+        ports:
+            - 9696:9696
+        restart: unless-stopped
+
     jackett:
         image: lscr.io/linuxserver/jackett:latest
         container_name: jackett
