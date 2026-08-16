@@ -5,7 +5,6 @@ services:
         image: docker.io/hkotel/mealie:latest
         container_name: mealie
         restart: unless-stopped
-        profiles: ["kenobi"]
         ports:
             - "9925:9000"
         volumes:
