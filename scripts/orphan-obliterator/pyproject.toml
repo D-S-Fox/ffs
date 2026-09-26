@@ -1,0 +1,57 @@
+[project]
+name = "orphan-obliterator"
+version = "1.0.0"
+description = "Script to clean orphaned Plex download files."
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "typer>=0.27.2",
+]
+
+[project.scripts]
+orphan = "orphan_obliterator.cli:app"
+
+[dependency-groups]
+lint = [
+    "ruff",
+]
+test = [
+    "pytest>=8.0",
+    "pytest-cov",
+]
+dev = [
+    { include-group = "lint" },
+    { include-group = "test" },
+]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 88
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle
+    "F",    # pyflakes
+    "I",    # isort
+    "UP",   # pyupgrade
+    "B",    # flake8-bugbear
+    "SIM",  # flake8-simplify
+    "C4",   # flake8-comprehensions
+    "RUF",  # Ruff-specific rules
+]
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+force-wrap-aliases = true
+known-first-party = ["orphan"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+docstring-code-format = true
+skip-magic-trailing-comma = false
+
+[tool.uv]
+package = true
+exclude-newer = "7 days"
