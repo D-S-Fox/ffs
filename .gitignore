@@ -13,3 +13,6 @@ wheels/
 credentials.json
 token.json
 gmail-AppPass.txt
+
+# Test
+scripts/orphan-obliterator/test/orphan-test/
