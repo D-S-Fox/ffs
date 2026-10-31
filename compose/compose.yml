@@ -1,3 +1,2 @@
-# Main Orchistrator
-
-# include:
+# Compose stacks are intentionally kept in their own directories.
+# Stacks are started individually; see README.md for commands.

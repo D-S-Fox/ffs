@@ -1,19 +1,22 @@
-# graceful reload: podman compose exec -w /etc/caddy caddy caddy reload
 ---
-name: Caddy
+name: caddy
 services:
-    caddy:
-        image: caddy:alpine
-        container_name: caddy
-        restart: unless-stopped
-        cap_add:
-            - NET_ADMIN
-        ports:
-            - 80:80
-            - 443:443
-            - 443:443/udp
-        volumes:
-            - $PWD/conf:/etc/caddy
-            - $PWD/site:/srv
-            - ${CONTAINER_BASE_DIR}/caddy/data:/data
-            - ${CONTAINER_BASE_DIR}/caddy/config:/config
+  caddy:
+    image: docker.io/library/caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./conf:/etc/caddy:ro
+      - ./site:/srv:ro
+      - ${CONTAINER_BASE_DIR:?set CONTAINER_BASE_DIR in compose/.env}/caddy/data:/data
+      - ${CONTAINER_BASE_DIR:?set CONTAINER_BASE_DIR in compose/.env}/caddy/config:/config
+    networks:
+      - backend
+
+networks:
+  backend:
+    external: true
+    name: ffs-backend

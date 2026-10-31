@@ -1,12 +1,17 @@
 ---
-name: Actual-Budget
+name: actual-budget
 services:
-    actual-server:
-        image: actualbudget/actual-server:latest
-        container_name: actual
-        pull_policy: always
-        ports:
-            - 5006:5006
-        volumes:
-            - /home/containers/actual:/data:Z
-        restart: unless-stopped
+  actual-server:
+    image: docker.io/actualbudget/actual-server:latest
+    ports:
+      - "5006:5006"
+    volumes:
+      - ${CONTAINER_BASE_DIR:?set CONTAINER_BASE_DIR in compose/.env}/actual:/data:Z
+    restart: unless-stopped
+    networks:
+      - backend
+
+networks:
+  backend:
+    external: true
+    name: ffs-backend

@@ -1,14 +1,65 @@
+(local_tls) {
+	tls internal
+}
+
 adguard.fox.lan {
-    tls internal
-    reverse_proxy 192.168.1.10:8080
+	import local_tls
+	reverse_proxy adguard-home:80
 }
 
 actual.fox.lan {
-    tls internal
+	import local_tls
+	reverse_proxy actual-server:5006
+}
 
-    reverse_proxy https://192.168.1.20:5006 {
-        transport http {
-            tls_insecure_skip_verify
-        }
-    }
+mealie.home {
+	import local_tls
+	reverse_proxy mealie:9000
+}
+
+sonarr.fox.lan {
+	import local_tls
+	reverse_proxy sonarr:8989
+}
+
+sonarr-anime.fox.lan {
+	import local_tls
+	reverse_proxy sonarr-anime:8989
+}
+
+radarr.fox.lan {
+	import local_tls
+	reverse_proxy radarr:7878
+}
+
+prowlarr.fox.lan {
+	import local_tls
+	reverse_proxy prowlarr:9696
+}
+
+jackett.fox.lan {
+	import local_tls
+	reverse_proxy jackett:9117
+}
+
+seerr.fox.lan {
+	import local_tls
+	reverse_proxy seerr:5055
+}
+
+cleanuparr.fox.lan {
+	import local_tls
+	reverse_proxy cleanuparr:11011
+}
+
+# Plex uses host networking, and qBittorrent's VPN container remains off
+# ffs-backend. Podman's host.containers.internal reaches their published ports.
+plex.fox.lan {
+	import local_tls
+	reverse_proxy host.containers.internal:32400
+}
+
+qbittorrent.fox.lan {
+	import local_tls
+	reverse_proxy host.containers.internal:8080
 }

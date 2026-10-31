@@ -1,0 +1,9 @@
+[project]
+name = "compose-inventory"
+version = "1.0.0"
+description = "Generate a Markdown inventory of Compose services and host ports."
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6.0,<7"]
+
+[tool.uv]
+package = false
