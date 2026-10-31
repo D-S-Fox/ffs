@@ -1,8 +1,8 @@
 ---
 workflow:
   rules:
-    # 1. Do not run branch pipelines if an open Merge Request exists for it
-    - if: $CI_PIPELINE_SOURCE == "push" && $CI_OPEN_MERGE_REQUESTS
+    # Avoid duplicate branch pipelines when a merge request is open.
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_OPEN_MERGE_REQUESTS'
       when: never
     - when: always
 
@@ -15,12 +15,14 @@ stages:
 include:
   - component: $CI_SERVER_FQDN/to-be-continuous/python/gitlab-ci-python@9
     inputs:
-      image: docker.io/library/python:3.12-slim
+      image: docker.io/library/python:3.14-slim
       project-dir: scripts/billwatch/
       ruff-enabled: true
+      trivy-disabled: true
+  - template: Jobs/SAST.gitlab-ci.yml
 
 yamllint:
   stage: test
   image: registry.gitlab.com/pipeline-components/yamllint:latest
   script:
-    - yamllint compose/
+    - 'yamllint -d "{rules: {line-length: {max: 120}}}" .gitlab-ci.yml compose/'

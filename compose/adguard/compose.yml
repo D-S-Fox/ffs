@@ -1,25 +1,22 @@
 ---
-name: Adguard-Home
+name: adguard
 services:
-    adguard-home:
-        image: adguard/adguardhome
-        container_name: adguardhome
-        restart: unless-stopped
-        volumes:
-            - ${CONTAINER_BASE_DIR}/adguard/data:/opt/adguardhome/work
-            - ${CONTAINER_BASE_DIR}/adguard/config:/opt/adguardhome/conf
-        ports:
-            - 53:53/tcp
-            - 53:53/udp
-            - 67:67/udp
-            - 68:68/udp
-            - 8080:80/tcp
-            - 8443:443/tcp
-            - 8443:443/udp
-            - 3000:3000/tcp
-            - 853:853/tcp
-            - 784:784/udp
-            - 853:853/udp
-            - 8853:8853/udp
-            - 5443:5443/tcp
-            - 5443:5443/udp
+  adguard-home:
+    image: docker.io/adguard/adguardhome:latest
+    restart: unless-stopped
+    volumes:
+      - ${CONTAINER_BASE_DIR:?set CONTAINER_BASE_DIR in compose/.env}/adguard/data:/opt/adguardhome/work
+      - ${CONTAINER_BASE_DIR:?set CONTAINER_BASE_DIR in compose/.env}/adguard/config:/opt/adguardhome/conf
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+      # Temporary initial setup UI; remove after setup or proxy it through Caddy.
+      - "3000:3000/tcp"
+      - "8081:80/tcp"
+    networks:
+      - backend
+
+networks:
+  backend:
+    external: true
+    name: ffs-backend

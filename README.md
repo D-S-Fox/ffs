@@ -6,15 +6,8 @@ Repository for Fox home services. Includes compose files for containers and auto
 
 ### [Trello Board](https://trello.com/b/fYeD2pul/ffs-fox-family-services)
 ---
-PORTS:
-- Actual Budget: 5006
-- Mealie: 9925
-- Cockpit: 9090
-- Plex: 32400
-    - qBittorrent: 8080
-    - Sonarr: 8989
-    - Sonarr (Anime): 8990
-    - Radarr: 7878
-    - Jackett: 9117
-    - Prowlarr: 9696
-    - Seerr: 5050
+The generated [Compose service and port inventory](compose/services.md) lists
+published host ports. Cockpit (9090) is managed outside Compose.
+
+See [compose/README.md](compose/README.md) for commands to start and stop each
+stack and information about the shared backend network.
