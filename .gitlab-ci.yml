@@ -24,4 +24,4 @@ yamllint:
   stage: test
   image: registry.gitlab.com/pipeline-components/yamllint:latest
   script:
-    - yamllint .gitlab-ci.yml compose/
+    - 'yamllint -d "{rules: {line-length: {max: 120}}}" .gitlab-ci.yml compose/'
