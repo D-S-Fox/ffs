@@ -18,7 +18,8 @@ include:
       image: docker.io/library/python:3.14-slim
       project-dir: scripts/billwatch/
       ruff-enabled: true
- # - template: Jobs/SAST.gitlab-ci.yml
+      trivy-disabled: true
+  - template: Jobs/SAST.gitlab-ci.yml
 
 yamllint:
   stage: test
