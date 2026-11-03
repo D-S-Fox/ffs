@@ -1,39 +1,37 @@
 # Caddy local TLS certificate
 
 The Caddyfile uses `tls internal`. Caddy creates a local certificate authority
-and issues certificates for the configured hostnames. This does not use a
-public CA. Browsers and apps trust those certificates only after the CA's
-**root certificate** is installed on each client device.
+and issues certificates for the configured hostnames. Each client must trust
+the CA root certificate to avoid browser warnings.
 
-## Install it on this Linux host
+## Export the root certificate for clients
 
-Start Caddy and let it load the Caddyfile first. From any directory in the
-repository, run:
+Start Caddy and let it load the Caddyfile, then run this on the server from the
+repository root:
 
 ```sh
 ./compose/caddy/install-root-ca.sh
 ```
 
-The script copies `/data/caddy/pki/authorities/local/root.crt` from the running
-Caddy container and installs it in the host's system trust store. It supports
-Debian/Ubuntu (`update-ca-certificates`) and Fedora/RHEL family systems
-(`update-ca-trust`). It does not save a certificate file in the repository.
-
-Firefox may use its own certificate store. If it still reports an untrusted
-certificate, import the root certificate into Firefox under **Settings → Privacy
-& Security → Certificates → View Certificates → Authorities → Import**. Other
-computers and mobile devices also need the root certificate installed on each
-device. To export a copy for another device, run this from the repository root
-and transfer the resulting public certificate securely:
+The script copies the public certificate from the running Caddy container to
+`~/caddy-local-root.crt` and prints an `scp` command and system trust-store
+commands for Debian/Ubuntu and Fedora/RHEL clients. It accepts an optional
+output path:
 
 ```sh
-sudo podman compose --env-file compose/.env \
-  -f compose/caddy/compose.yml exec -T caddy \
-  cat /data/caddy/pki/authorities/local/root.crt > caddy-local-root.crt
+./compose/caddy/install-root-ca.sh /path/to/caddy-local-root.crt
 ```
+
+Run the printed `scp` command on the server, replacing `USER` and `CLIENT`.
+Then run the matching install command on the client. Reconnect or restart
+browsers after installing the certificate.
+
+Firefox may use a separate certificate store. If it still reports an
+untrusted certificate, import `caddy-local-root.crt` under **Settings → Privacy
+& Security → Certificates → View Certificates → Authorities → Import**.
 
 Only distribute `root.crt`, which is a public certificate. Never copy or share
 Caddy's CA private key. Keep Caddy's mounted `/data` directory persistent and
-protected: it contains that private key and the issued certificates. If the data
-directory is replaced and Caddy creates a new CA, install the new root
-certificate on clients again.
+protected: it contains that private key and the issued certificates. If the
+data directory is replaced and Caddy creates a new CA, export and install the
+new root certificate on clients again.
