@@ -1,2 +1,98 @@
-# Compose stacks are intentionally kept in their own directories.
-# Stacks are started individually; see README.md for commands.
+---
+name: ffs
+
+# Run from the repository root and select one or more groups with --profile:
+#   podman compose --env-file compose/.env -f compose/compose.yml --profile core up -d
+#   podman compose --env-file compose/.env -f compose/compose.yml --profile apps --profile plex up -d
+#
+# Service settings live in each stack's compose.yml. Extends keeps this file
+# as the group index without duplicating service settings.
+services:
+  adguard-home:
+    extends:
+      file: ./adguard/compose.yml
+      service: adguard-home
+    profiles: [core]
+
+  caddy:
+    extends:
+      file: ./caddy/compose.yml
+      service: caddy
+    profiles: [core]
+
+  actual-server:
+    extends:
+      file: ./misc/actual/compose.yml
+      service: actual-server
+    profiles: [apps]
+
+  mealie:
+    extends:
+      file: ./misc/mealie/compose.yml
+      service: mealie
+    profiles: [apps]
+
+  plex:
+    extends:
+      file: ./plex/compose.yml
+      service: plex
+    profiles: [plex]
+
+  qbittorrent:
+    extends:
+      file: ./plex/compose.yml
+      service: qbittorrent
+    profiles: [plex]
+
+  sonarr:
+    extends:
+      file: ./plex/compose.yml
+      service: sonarr
+    profiles: [plex]
+
+  sonarr-anime:
+    extends:
+      file: ./plex/compose.yml
+      service: sonarr-anime
+    profiles: [plex]
+
+  radarr:
+    extends:
+      file: ./plex/compose.yml
+      service: radarr
+    profiles: [plex]
+
+  prowlarr:
+    extends:
+      file: ./plex/compose.yml
+      service: prowlarr
+    profiles: [plex]
+
+  jackett:
+    extends:
+      file: ./plex/compose.yml
+      service: jackett
+    profiles: [plex]
+
+  flaresolverr:
+    extends:
+      file: ./plex/compose.yml
+      service: flaresolverr
+    profiles: [plex]
+
+  seerr:
+    extends:
+      file: ./plex/compose.yml
+      service: seerr
+    profiles: [plex]
+
+  cleanuparr:
+    extends:
+      file: ./plex/compose.yml
+      service: cleanuparr
+    profiles: [plex]
+
+networks:
+  backend:
+    external: true
+    name: ffs-backend

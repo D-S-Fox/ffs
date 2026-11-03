@@ -12,7 +12,7 @@ actual.fox.lan {
 	reverse_proxy actual-server:5006
 }
 
-mealie.home {
+mealie.fox.lan {
 	import local_tls
 	reverse_proxy mealie:9000
 }
